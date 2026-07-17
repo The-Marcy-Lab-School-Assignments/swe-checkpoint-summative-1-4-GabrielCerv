@@ -41,7 +41,9 @@ body {
   line-height: 1.6;
 }
 
-h1, h2, h3 {
+h1,
+h2,
+h3 {
   line-height: 1.3;
 }
 
@@ -96,3 +98,102 @@ button {
    Feel free to add additional styles beyond these
    requirements to make your app look great!
    ============================================= */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1rem;
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+header form {
+  display: flex;
+  gap: 0.5rem;
+}
+
+header input[type="text"] {
+  padding: 0.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+header button {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: var(--radius);
+  background-color: var(--color-primary);
+  color: white;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  gap: 1.5rem;
+}
+
+#filter-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.filter-btn {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+}
+
+.filter-btn.active {
+  background-color: var(--color-active);
+  color: white;
+  border-color: var(--color-active);
+}
+
+#recipes-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  list-style: none;
+}
+
+#recipes-list li {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow);
+}
+
+#recipes-list img {
+  border-radius: var(--radius);
+  margin-bottom: 0.5rem;
+}
+
+@media (min-width: 768px) {
+  main {
+    flex-direction: row;
+  }
+
+  aside {
+    flex: 0 0 220px;
+  }
+
+  #recipes-section {
+    flex: 1;
+  }
+
+  #recipes-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1100px) {
+  #recipes-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

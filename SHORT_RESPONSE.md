@@ -28,12 +28,18 @@ calculateFinalPrice(50, true);
 
 **Your Answer:**
 
+The reason this throws a Reference Error is because the variable finalPrice being a `let` variable which is block-scoped so finalPrice ends up being something that doesn't truly exist in the end after its called back because it is destroyed once the block finishes executing. The final return statement is also outside of both blocks, and the **scope** of the function only attempting to accessa variable that was not declared there. 
+
 
 ### Question 2: Encapsulation and Private Fields
 
 Explain what **encapsulation** means in object-oriented programming. What does the `#` syntax do in a JavaScript class, and why is it useful?
 
 **Your Answer:**
+
+**encapsulation** in object-oriented programming is the idea of maintaining an object's data bundled together, with strict methods that can operate only on it, which also maintaining safety from outside code/coders.
+
+The `#` syntax in Javascript marks a field as private. a field ike #recipes can only be read or written from inside the class body. This all helps to prevent outside code from directly mutating internal state in any incorrect ways. it also returns a copy of the array not the actual array.
 
 
 ### Question 3: Flexbox vs. CSS Grid
@@ -42,8 +48,8 @@ Explain the difference between **Flexbox** and **CSS Grid** and provide an examp
 
 **Your Answer:**
 
-
----
+The difference between **Flexbox** and **CSS Grid** is that **Flexbox** is one-dimensional because it arranges the items in a single row or column, while **CSS Grid** is two-dimensional which lets you define rows and columns together to ine up more precise in directions to allow for a photo gallery.
+--- 
 
 ### Question 4: Async Execution Order
 
@@ -66,5 +72,5 @@ console.log('4');
 
 **Your Answer:**
 
-
+The order 1,2,3,4. Synchronous code runs first first so it logs 1 immediately.loadRecipe(1) starts executing and runs synchronously up until its first await, so 2 logs right away too. At await fetch(...), the function pauses and hands control back instead of blocking, so 4 logs next. Only after the fetch resolves does loadRecipe resume and log 3 last.
 ---
